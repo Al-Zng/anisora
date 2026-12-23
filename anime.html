@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- AniSora - AlZnjy | https://github.com/Al-Zng/anisora -->
 <html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
@@ -7,13 +8,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
     <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
     <link rel="stylesheet" href="assets/css/styles.css" />
   </head>
-  <body>
+  <body class="det-page-body">
     <header class="nav solid" id="nav">
       <div class="wrap nav-in">
         <a class="brand" href="index.html">
@@ -28,20 +29,19 @@
         </div>
       </div>
     </header>
-    <main class="anime-page">
-      <div class="anime-banner">
-        <img id="aBanner" src="" alt="" />
-        <div class="anime-banner-fade"></div>
+
+    <main class="det-shell">
+      <div class="det-layout-bar-wrap">
+        <div class="det-layout-bar" id="layoutBar" role="tablist" aria-label="Detail layout"></div>
       </div>
-      <div class="wrap" style="position: relative; margin-top: -90px; z-index: 5">
-        <a href="index.html#explore" class="back-link">
-          <iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon>
-          <span data-i18n="backHome">Back to Home</span>
-        </a>
-        <div class="layout-bar" id="layoutBar"></div>
-        <div id="animeContent"></div>
-      </div>
+
+      <section class="det-surface" id="detailOv" aria-live="polite">
+        <div class="as-loader-wrap">
+          <div class="as-loader" aria-label="Loading"></div>
+        </div>
+      </section>
     </main>
+
     <footer>
       <div class="wrap foot-in" style="justify-content: space-between; flex-wrap: wrap; gap: 14px">
         <a
@@ -83,6 +83,12 @@
         </div>
       </div>
     </footer>
+
+    <div class="as-sheet-ov" id="sheetOv" aria-hidden="true">
+      <div class="as-sheet-backdrop" data-close-sheet></div>
+      <div class="as-sheet" role="dialog" aria-modal="true" id="sheetBody"></div>
+    </div>
+
     <div class="toast" id="toast"></div>
     <script src="assets/js/common.js"></script>
     <script src="assets/js/anime.js"></script>

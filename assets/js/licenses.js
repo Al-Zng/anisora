@@ -10,7 +10,7 @@ const DOC = {
       ],
       [
         "UI Assets",
-        "Icons provided by Iconify (Solar & Simple Icons). Display typography uses Edio Sans alongside Plus Jakarta Sans, Inter, and IBM Plex Sans Arabic.",
+        "Icons provided by Iconify (Solar & Simple Icons). Display typography uses Edio Sans alongside Plus Jakarta Sans, Inter, and Readex Pro.",
       ],
     ],
   ],
@@ -25,7 +25,7 @@ const DOC = {
       ],
       [
         "الخطوط والأيقونات",
-        "الأيقونات عبر Iconify (Solar & Simple Icons). الخطوط: Edio Sans وPlus Jakarta Sans وInter وIBM Plex Sans Arabic.",
+        "الأيقونات عبر Iconify (Solar & Simple Icons). الخطوط: Edio Sans وPlus Jakarta Sans وInter وReadex Pro.",
       ],
     ],
   ],

@@ -180,7 +180,16 @@ const SRC_META = [
 
 const I18N = {
   en: {
-      shot_history: "Continue watching",
+      shotsTitle: "App Screens",
+    shotsHint: "Tap any screen to open gallery",
+    navShots: "Screens",
+    shot_home: "Home",
+    shot_seasonal: "Seasonal & New",
+    shot_continue: "Continue watching",
+    shot_player: "Video player",
+    shot_ext_browse: "Extensions — Browse",
+    shot_ext_installed: "Extensions — Installed",
+    shot_history: "Continue watching",
       shot_details: "Anime page",
     shot_welcome: "Welcome to AniSora.",
     shot_welcome_text:
@@ -230,7 +239,16 @@ const I18N = {
     backHome: "Back to Home",
   },
   ar: {
-      shot_history: "تابع المشاهدة",
+      shotsTitle: "صور التطبيق",
+    shotsHint: "اضغط على أي صورة لفتح المعرض",
+    navShots: "الصور",
+    shot_home: "الرئيسية",
+    shot_seasonal: "الموسم والجديد",
+    shot_continue: "تابع المشاهدة",
+    shot_player: "المشغل",
+    shot_ext_browse: "الإضافات — تصفح",
+    shot_ext_installed: "الإضافات — المثبتة",
+    shot_history: "تابع المشاهدة",
       shot_details: "صفحة الأنمي",
     shot_welcome: "أهلاً بك في AniSora.",
     shot_welcome_text: "تصفّح المعلومات من AniList وشاهد مباشرة من مصادر إضافاتك.",
@@ -321,9 +339,9 @@ function toast(msg) {
   const t = $("toast");
   if (!t) return;
   t.textContent = msg;
-  t.classList.add("show");
+  t.classList.add("on");
   clearTimeout(t._tm);
-  t._tm = setTimeout(() => t.classList.remove("show"), 2200);
+  t._tm = setTimeout(() => t.classList.remove("on"), 2200);
 }
 
 function copyText(str, msg) {
@@ -365,7 +383,7 @@ async function fetchAniListList() {
 }
 
 async function fetchAniListById(id) {
-  const q = `query ($id: Int) { Media(id: $id, type: ANIME) { id idMal title { romaji english } format seasonYear episodes averageScore genres description coverImage { extraLarge large } bannerImage nextAiringEpisode { episode } } }`;
+  const q = `query ($id: Int) { Media(id: $id, type: ANIME) { id idMal status title { romaji english } format seasonYear episodes averageScore genres description coverImage { extraLarge large } bannerImage nextAiringEpisode { episode } relations { edges { relationType node { id type title { romaji english } format seasonYear episodes coverImage { large } bannerImage } } } characters(sort: [ROLE, RELEVANCE], perPage: 12) { edges { role node { id name { full } image { medium large } } voiceActors(language: JAPANESE, sort: RELEVANCE) { name { full } image { medium } } } } } }`;
   try {
     const res = await fetch(ANILIST, {
       method: "POST",
@@ -379,6 +397,77 @@ async function fetchAniListById(id) {
   return FALLBACK.find((a) => a.id === Number(id)) || FALLBACK[0];
 }
 
+function initMobileMenu() {
+  const nav = $("nav");
+  if (!nav || $("menuBtn")) return;
+  const navR = nav.querySelector(".nav-r");
+  if (!navR) return;
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "menu-btn";
+  btn.id = "menuBtn";
+  btn.setAttribute("aria-label", "Toggle menu");
+  btn.setAttribute("aria-expanded", "false");
+  btn.setAttribute("aria-controls", "mobileMenu");
+  btn.innerHTML = '<span></span><span></span><span></span>';
+  navR.appendChild(btn);
+
+  const backdrop = document.createElement("div");
+  backdrop.className = "mob-backdrop";
+  backdrop.id = "mobBackdrop";
+  document.body.appendChild(backdrop);
+
+  const menu = document.createElement("nav");
+  menu.className = "mob-menu";
+  menu.id = "mobileMenu";
+  menu.setAttribute("aria-label", "Mobile navigation");
+  menu.setAttribute("aria-hidden", "true");
+  menu.innerHTML = `
+    <div class="mob-menu-in">
+      <a class="mob-link" href="index.html#explore">
+        <iconify-icon icon="solar:compass-linear"></iconify-icon>
+        <span data-i18n="navBrowse">Browse</span>
+      </a>
+      <a class="mob-link" href="index.html#screenshots">
+        <iconify-icon icon="solar:gallery-linear"></iconify-icon>
+        <span data-i18n="navShots">Screens</span>
+      </a>
+      <a class="mob-link" href="index.html#inside">
+        <iconify-icon icon="solar:layers-minimalistic-linear"></iconify-icon>
+        <span data-i18n="navInside">Inside</span>
+      </a>
+      <a class="mob-cta" href="download.html">
+        <iconify-icon icon="solar:download-minimalistic-linear"></iconify-icon>
+        <span data-i18n="navGet">Get v1.0.0</span>
+      </a>
+    </div>
+  `;
+  document.body.appendChild(menu);
+
+  applyCommonLang();
+
+  const setOpen = (open) => {
+    btn.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    menu.classList.toggle("open", open);
+    menu.setAttribute("aria-hidden", open ? "false" : "true");
+    backdrop.classList.toggle("open", open);
+    document.body.classList.toggle("menu-lock", open);
+  };
+
+  btn.addEventListener("click", () => setOpen(!menu.classList.contains("open")));
+  backdrop.addEventListener("click", () => setOpen(false));
+  menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setOpen(false)));
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.classList.contains("open")) setOpen(false);
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 680 && menu.classList.contains("open")) setOpen(false);
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   applyCommonLang();
   const lb = $("langBtn");
@@ -386,4 +475,5 @@ document.addEventListener("DOMContentLoaded", () => {
   const nav = $("nav");
   if (nav)
     window.addEventListener("scroll", () => nav.classList.toggle("solid", window.scrollY > 36));
+  initMobileMenu();
 });

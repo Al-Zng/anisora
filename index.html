@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
     <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
@@ -22,8 +22,9 @@
         </a>
         <div class="nav-r">
           <a class="nav-link" href="index.html#explore" data-i18n="navBrowse">Browse</a>
+          <a class="nav-link" href="index.html#screenshots" data-i18n="navShots">Screens</a>
           <a class="nav-link" href="index.html#inside" data-i18n="navInside">Inside</a>
-          <button type="button" class="lang-btn" id="langBtn">AR</button>
+          <button type="button" class="lang-btn" id="langBtn" aria-label="Switch language">AR</button>
           <a class="btn-sm" href="download.html" data-i18n="navGet">Get v1.0.0</a>
         </div>
       </div>
@@ -77,91 +78,274 @@
               <button type="button" class="chip" data-f="Fantasy">Fantasy</button>
               <button type="button" class="chip" data-f="MOVIE">Movies</button>
             </div>
+            <div class="shots-controls">
+              <button type="button" class="shot-arrow" id="posterPrev" aria-label="Previous anime">
+                <iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon>
+              </button>
+              <button type="button" class="shot-arrow" id="posterNext" aria-label="Next anime">
+                <iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+              </button>
+            </div>
           </div>
           <div class="poster-grid" id="posterGrid"></div>
         </div>
       </section>
-      <section class="wrap shots">
-        <figure>
-          <img
-            src="assets/img/screens/welcome.webp"
-            width="560"
-            height="981"
-            loading="lazy"
-            alt="Welcome to AniSora."
-          />
-          <figcaption>
-            <h3 data-i18n="shot_welcome">Welcome to AniSora.</h3>
-            <p data-i18n="shot_welcome_text">
-              Browse info from AniList and stream directly from your own extension sources.
-            </p>
-          </figcaption>
-        </figure>
-        <figure>
-          <img
-            src="assets/img/screens/repo.webp"
-            width="560"
-            height="981"
-            loading="lazy"
-            alt="Add any extension repo."
-          />
-          <figcaption>
-            <h3 data-i18n="shot_repo">Add any extension repo.</h3>
-            <p data-i18n="shot_repo_text">
-              Open Profile → Sources & Extensions, paste an Aniyomi repo URL, and install the
-              sources you want.
-            </p>
-          </figcaption>
-        </figure>
-        <figure>
-          <img
-            src="assets/img/screens/switch.webp"
-            width="560"
-            height="981"
-            loading="lazy"
-            alt="Switch sources in one tap."
-          />
-          <figcaption>
-            <h3 data-i18n="shot_switch">Switch sources in one tap.</h3>
-            <p data-i18n="shot_switch_text">
-              Tap the floating source pill above the bottom bar to switch between installed sources
-              and AniList anytime.
-            </p>
-          </figcaption>
-        </figure>
-        <figure>
-          <img
-            src="assets/img/screens/mylist.webp"
-            width="560"
-            height="981"
-            loading="lazy"
-            alt="My List"
-          />
-          <figcaption><h3 data-i18n="shot_mylist">My List</h3></figcaption>
-        </figure>
-        <figure>
-          <img
-            src="assets/img/screens/profile.webp"
-            width="560"
-            height="981"
-            loading="lazy"
-            alt="Profile and settings"
-          />
-          <figcaption><h3 data-i18n="shot_profile">Profile and settings</h3></figcaption>
-        </figure>
-        <figure>
-          <img
-            src="assets/img/screens/extensions.webp"
-            width="560"
-            height="981"
-            loading="lazy"
-            alt="Extensions"
-          />
-          <figcaption><h3 data-i18n="shot_extensions">Extensions</h3></figcaption>
-        </figure>
-      <figure><img src="assets/img/screens/details.webp" width="560" height="981" loading="lazy" alt="Anime page" /><figcaption><h3 data-i18n="shot_details">Anime page</h3></figcaption></figure>
-<figure><img src="assets/img/screens/history.webp" width="560" height="981" loading="lazy" alt="Continue watching" /><figcaption><h3 data-i18n="shot_history">Continue watching</h3></figcaption></figure>
-</section>
+
+      <section class="wrap shots-section" id="screenshots">
+        <div class="shots-head">
+          <div>
+            <h2 class="font-display" data-i18n="shotsTitle">App Screens</h2>
+            <p class="shots-hint" data-i18n="shotsHint">Tap any screen to open gallery</p>
+          </div>
+          <div class="shots-controls">
+            <button
+              type="button"
+              class="shot-arrow"
+              id="shotsPrev"
+              aria-label="Previous screenshots"
+            >
+              <iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon>
+            </button>
+            <button
+              type="button"
+              class="shot-arrow"
+              id="shotsNext"
+              aria-label="Next screenshots"
+            >
+              <iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="shots-carousel-wrap">
+          <button
+            type="button"
+            class="shot-float-btn prev"
+            id="shotsFloatPrev"
+            aria-label="Scroll left"
+          >
+            <iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon>
+          </button>
+
+          <div class="shots-track" id="shotsTrack" role="region" aria-label="AniSora app screenshots">
+            <figure class="shot-card">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-shot-idx="0"
+                data-full-src="assets/img/screens/full/home_full.webp"
+                data-title-key="shot_home"
+                aria-label="Open Home screen"
+              >
+                <img
+                  src="assets/img/screens/home_half.webp"
+                  width="820"
+                  height="881"
+                  loading="lazy"
+                  alt="Home"
+                />
+                <span class="shot-expand" aria-hidden="true">
+                  <iconify-icon icon="solar:maximize-square-linear"></iconify-icon>
+                </span>
+              </button>
+              <figcaption><h3 data-i18n="shot_home">Home</h3></figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-shot-idx="1"
+                data-full-src="assets/img/screens/full/seasonal_full.webp"
+                data-title-key="shot_seasonal"
+                aria-label="Open Seasonal & New screen"
+              >
+                <img
+                  src="assets/img/screens/seasonal_half.webp"
+                  width="820"
+                  height="881"
+                  loading="lazy"
+                  alt="Seasonal & New"
+                />
+                <span class="shot-expand" aria-hidden="true">
+                  <iconify-icon icon="solar:maximize-square-linear"></iconify-icon>
+                </span>
+              </button>
+              <figcaption><h3 data-i18n="shot_seasonal">Seasonal &amp; New</h3></figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-shot-idx="2"
+                data-full-src="assets/img/screens/full/continue_full.webp"
+                data-title-key="shot_continue"
+                aria-label="Open Continue watching screen"
+              >
+                <img
+                  src="assets/img/screens/continue_half.webp"
+                  width="820"
+                  height="881"
+                  loading="lazy"
+                  alt="Continue watching"
+                />
+                <span class="shot-expand" aria-hidden="true">
+                  <iconify-icon icon="solar:maximize-square-linear"></iconify-icon>
+                </span>
+              </button>
+              <figcaption><h3 data-i18n="shot_continue">Continue watching</h3></figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-shot-idx="3"
+                data-full-src="assets/img/screens/full/details_full.webp"
+                data-title-key="shot_details"
+                aria-label="Open Anime page screen"
+              >
+                <img
+                  src="assets/img/screens/details_half.webp"
+                  width="820"
+                  height="881"
+                  loading="lazy"
+                  alt="Anime page"
+                />
+                <span class="shot-expand" aria-hidden="true">
+                  <iconify-icon icon="solar:maximize-square-linear"></iconify-icon>
+                </span>
+              </button>
+              <figcaption><h3 data-i18n="shot_details">Anime page</h3></figcaption>
+            </figure>
+
+            <figure class="shot-card is-wide">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-shot-idx="4"
+                data-full-src="assets/img/screens/full/player_full.webp"
+                data-title-key="shot_player"
+                aria-label="Open Video player screen"
+              >
+                <img
+                  src="assets/img/features/player.webp"
+                  width="1000"
+                  height="469"
+                  loading="lazy"
+                  alt="Video player"
+                />
+                <span class="shot-expand" aria-hidden="true">
+                  <iconify-icon icon="solar:maximize-square-linear"></iconify-icon>
+                </span>
+              </button>
+              <figcaption><h3 data-i18n="shot_player">Video player</h3></figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-shot-idx="5"
+                data-full-src="assets/img/screens/full/mylist_full.webp"
+                data-title-key="shot_mylist"
+                aria-label="Open My List screen"
+              >
+                <img
+                  src="assets/img/screens/mylist_half.webp"
+                  width="820"
+                  height="881"
+                  loading="lazy"
+                  alt="My List"
+                />
+                <span class="shot-expand" aria-hidden="true">
+                  <iconify-icon icon="solar:maximize-square-linear"></iconify-icon>
+                </span>
+              </button>
+              <figcaption><h3 data-i18n="shot_mylist">My List</h3></figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-shot-idx="6"
+                data-full-src="assets/img/screens/full/extensions_browse_full.webp"
+                data-title-key="shot_ext_browse"
+                aria-label="Open Extensions Browse screen"
+              >
+                <img
+                  src="assets/img/screens/extensions_browse_half.webp"
+                  width="820"
+                  height="881"
+                  loading="lazy"
+                  alt="Extensions — Browse"
+                />
+                <span class="shot-expand" aria-hidden="true">
+                  <iconify-icon icon="solar:maximize-square-linear"></iconify-icon>
+                </span>
+              </button>
+              <figcaption><h3 data-i18n="shot_ext_browse">Extensions — Browse</h3></figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-shot-idx="7"
+                data-full-src="assets/img/screens/full/extensions_installed_full.webp"
+                data-title-key="shot_ext_installed"
+                aria-label="Open Extensions Installed screen"
+              >
+                <img
+                  src="assets/img/screens/extensions_installed_half.webp"
+                  width="820"
+                  height="881"
+                  loading="lazy"
+                  alt="Extensions — Installed"
+                />
+                <span class="shot-expand" aria-hidden="true">
+                  <iconify-icon icon="solar:maximize-square-linear"></iconify-icon>
+                </span>
+              </button>
+              <figcaption><h3 data-i18n="shot_ext_installed">Extensions — Installed</h3></figcaption>
+            </figure>
+
+            <figure class="shot-card">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-shot-idx="8"
+                data-full-src="assets/img/screens/full/profile_full.webp"
+                data-title-key="shot_profile"
+                aria-label="Open Profile and settings screen"
+              >
+                <img
+                  src="assets/img/screens/profile_half.webp"
+                  width="820"
+                  height="881"
+                  loading="lazy"
+                  alt="Profile & settings"
+                />
+                <span class="shot-expand" aria-hidden="true">
+                  <iconify-icon icon="solar:maximize-square-linear"></iconify-icon>
+                </span>
+              </button>
+              <figcaption><h3 data-i18n="shot_profile">Profile &amp; settings</h3></figcaption>
+            </figure>
+          </div>
+
+          <button
+            type="button"
+            class="shot-float-btn next"
+            id="shotsFloatNext"
+            aria-label="Scroll right"
+          >
+            <iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+          </button>
+        </div>
+      </section>
 
       <div class="feat-list" id="inside">
         <section class="feat-sec">
@@ -187,8 +371,15 @@
               </div>
             </div>
           </div>
-        <img class="half-shot" src="assets/img/features/sources.webp" width="560" height="611" loading="lazy" alt="Extensions screen" />
-</section>
+          <img
+            class="half-shot"
+            src="assets/img/features/sources.webp"
+            width="560"
+            height="611"
+            loading="lazy"
+            alt="Extensions screen"
+          />
+        </section>
 
         <section class="feat-sec flip">
           <div class="wrap feat-in">
@@ -217,8 +408,15 @@
               </div>
             </div>
           </div>
-        <img class="half-shot wide-shot" src="assets/img/features/player.webp" width="1000" height="469" loading="lazy" alt="Video player" />
-</section>
+          <img
+            class="half-shot wide-shot"
+            src="assets/img/features/player.webp"
+            width="1000"
+            height="469"
+            loading="lazy"
+            alt="Video player"
+          />
+        </section>
 
         <section class="feat-sec">
           <div class="wrap feat-in">
@@ -233,8 +431,15 @@
               <div class="cw-strip-exact" id="cwStrip"></div>
             </div>
           </div>
-        <img class="half-shot" src="assets/img/features/continue.webp" width="560" height="640" loading="lazy" alt="Continue watching" />
-</section>
+          <img
+            class="half-shot"
+            src="assets/img/features/continue.webp"
+            width="560"
+            height="640"
+            loading="lazy"
+            alt="Continue watching"
+          />
+        </section>
 
         <section class="feat-sec flip">
           <div class="wrap feat-in">
@@ -288,8 +493,15 @@
               </button>
             </div>
           </div>
-        <img class="half-shot" src="assets/img/features/mylist.webp" width="560" height="611" loading="lazy" alt="My List screen" />
-</section>
+          <img
+            class="half-shot"
+            src="assets/img/features/mylist.webp"
+            width="560"
+            height="611"
+            loading="lazy"
+            alt="My List screen"
+          />
+        </section>
       </div>
 
       <section class="collage-cta" id="download">
@@ -327,6 +539,7 @@
         </div>
       </section>
     </main>
+
     <footer>
       <div class="wrap foot-in" style="justify-content: space-between; flex-wrap: wrap; gap: 14px">
         <a
@@ -368,6 +581,60 @@
         </div>
       </div>
     </footer>
+
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="lbTitle"
+    >
+      <div class="lb-backdrop" data-lb-close="1"></div>
+      <div class="lb-shell">
+        <div class="lb-topbar">
+          <div class="lb-meta">
+            <span class="lb-title" id="lbTitle">Home</span>
+            <span class="lb-counter mono" id="lbCounter">1 / 9</span>
+          </div>
+          <button
+            type="button"
+            class="lb-close"
+            id="lbClose"
+            aria-label="Close gallery"
+          >
+            <iconify-icon icon="solar:close-circle-linear"></iconify-icon>
+          </button>
+        </div>
+
+        <div class="lb-stage">
+          <button
+            type="button"
+            class="lb-nav prev"
+            id="lbPrev"
+            aria-label="Previous image"
+          >
+            <iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon>
+          </button>
+
+          <div class="lb-img-wrap" id="lbImgWrap">
+            <img id="lbImg" src="" alt="" />
+          </div>
+
+          <button
+            type="button"
+            class="lb-nav next"
+            id="lbNext"
+            aria-label="Next image"
+          >
+            <iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+          </button>
+        </div>
+
+        <div class="lb-thumbs" id="lbThumbs" aria-label="Gallery thumbnails"></div>
+      </div>
+    </div>
+
     <div class="toast" id="toast"></div>
     <script src="assets/js/common.js"></script>
     <script src="assets/js/home.js"></script>
