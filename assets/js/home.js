@@ -355,6 +355,46 @@ function initCarousel() {
   setTimeout(updateCarouselArrows, 120);
 }
 
+function initRailDrag() {
+  const rails = document.querySelectorAll(".cw-strip-exact, .sc-row, .ep-rail");
+  rails.forEach((rail) => {
+    let isDown = false;
+    let startX = 0;
+    let scrollStart = 0;
+    let dragged = false;
+
+    rail.addEventListener("mousedown", (e) => {
+      if (e.button !== 0) return;
+      isDown = true;
+      dragged = false;
+      startX = e.pageX;
+      scrollStart = rail.scrollLeft;
+      rail.classList.add("dragging");
+    });
+    window.addEventListener("mousemove", (e) => {
+      if (!isDown) return;
+      const dx = e.pageX - startX;
+      if (Math.abs(dx) > 6) dragged = true;
+      if (dragged) {
+        e.preventDefault();
+        rail.scrollLeft = scrollStart - dx;
+      }
+    });
+    window.addEventListener("mouseup", () => {
+      if (!isDown) return;
+      isDown = false;
+      rail.classList.remove("dragging");
+    });
+    rail.addEventListener("click", (e) => {
+      if (dragged) {
+        e.preventDefault();
+        e.stopPropagation();
+        dragged = false;
+      }
+    }, true);
+  });
+}
+
 function titleForItem(item) {
   const lang = getLang();
   const dict = I18N[lang] || I18N.en;
@@ -518,6 +558,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   renderCollage();
   initCarousel();
   initPosterCarousel();
+  initRailDrag();
   initLightbox();
 
   $("copyRepoBtn").addEventListener("click", () =>

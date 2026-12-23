@@ -847,6 +847,43 @@ function bindDetailEvents(a, eps) {
   });
 }
 
+function initDetailRailDrag() {
+  let activeRail = null;
+  let startX = 0;
+  let scrollStart = 0;
+  let dragged = false;
+
+  document.addEventListener("mousedown", (e) => {
+    const rail = e.target.closest(".sc-row, .ep-rail");
+    if (!rail || e.button !== 0) return;
+    activeRail = rail;
+    startX = e.pageX;
+    scrollStart = rail.scrollLeft;
+    dragged = false;
+    rail.classList.add("dragging");
+  });
+  window.addEventListener("mousemove", (e) => {
+    if (!activeRail) return;
+    const dx = e.pageX - startX;
+    if (Math.abs(dx) > 6) dragged = true;
+    if (dragged) {
+      e.preventDefault();
+      activeRail.scrollLeft = scrollStart - dx;
+    }
+  });
+  window.addEventListener("mouseup", () => {
+    if (!activeRail) return;
+    activeRail.classList.remove("dragging");
+    activeRail = null;
+  });
+  document.addEventListener("click", (e) => {
+    if (!dragged) return;
+    e.preventDefault();
+    e.stopPropagation();
+    dragged = false;
+  }, true);
+}
+
 window.onLangChange = () => {
   renderLayoutBar();
   if (_activeAnime) renderDetail(_activeAnime);
@@ -870,4 +907,5 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (fetched) anime = fetched;
   } catch {}
   renderDetail(anime);
+  initDetailRailDrag();
 });
