@@ -31,7 +31,6 @@
     </header>
     <main id="top">
       <section class="hero">
-        <div class="hero-bg-grid" id="heroBgGrid" aria-hidden="true"></div>
         <div class="hero-fade"></div>
 
         <div class="wrap hero-content">
@@ -67,9 +66,8 @@
         </div>
       </section>
 
-      <section class="explore has-sec-bg" id="explore">
-        <div class="sec-bg-grid" data-sec-bg="0" aria-hidden="true"></div>
-        <div class="wrap sec-fg">
+      <section class="explore" id="explore">
+        <div class="wrap">
           <div class="explore-bar">
             <div class="filter-row" id="filterRow">
               <button type="button" class="chip on" data-f="ALL" data-i18n="fAll">All</button>
@@ -80,32 +78,49 @@
               <button type="button" class="chip" data-f="MOVIE">Movies</button>
             </div>
           </div>
-          <div class="rail-carousel-wrap">
-            <button type="button" class="rail-float-btn prev" id="posterPrev" aria-label="Previous anime">
+          <div class="edge-scroll-wrap">
+            <button type="button" class="edge-arrow prev" id="posterPrev" aria-label="Previous anime">
               <iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon>
             </button>
             <div class="poster-grid" id="posterGrid"></div>
-            <button type="button" class="rail-float-btn next" id="posterNext" aria-label="Next anime">
+            <button type="button" class="edge-arrow next" id="posterNext" aria-label="Next anime">
               <iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
             </button>
           </div>
         </div>
       </section>
 
-      <section class="shots-section has-sec-bg" id="screenshots">
-        <div class="sec-bg-grid" data-sec-bg="1" aria-hidden="true"></div>
-        <div class="wrap sec-fg">
+      <section class="shots-section" id="screenshots">
+        <div class="wrap">
         <div class="shots-head">
           <div>
             <h2 class="font-display" data-i18n="shotsTitle">App Screens</h2>
             <p class="shots-hint" data-i18n="shotsHint">Tap any screen to open gallery</p>
           </div>
+          <div class="shots-controls">
+            <button
+              type="button"
+              class="shot-arrow"
+              id="shotsPrev"
+              aria-label="Previous screenshots"
+            >
+              <iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon>
+            </button>
+            <button
+              type="button"
+              class="shot-arrow"
+              id="shotsNext"
+              aria-label="Next screenshots"
+            >
+              <iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+            </button>
+          </div>
         </div>
 
-        <div class="shots-carousel-wrap">
+        <div class="shots-carousel-wrap edge-scroll-wrap">
           <button
             type="button"
-            class="shot-float-btn prev"
+            class="edge-arrow prev"
             id="shotsFloatPrev"
             aria-label="Scroll left"
           >
@@ -323,7 +338,7 @@
 
           <button
             type="button"
-            class="shot-float-btn next"
+            class="edge-arrow next"
             id="shotsFloatNext"
             aria-label="Scroll right"
           >
@@ -334,9 +349,8 @@
       </section>
 
       <div class="feat-list" id="inside">
-        <section class="feat-sec has-sec-bg">
-          <div class="sec-bg-grid" data-sec-bg="2" aria-hidden="true"></div>
-          <div class="wrap feat-in sec-fg">
+        <section class="feat-sec">
+          <div class="wrap feat-in">
             <div class="feat-copy">
               <h3 data-i18n="sourcesTitle">Choose your sources</h3>
               <p data-i18n="sourcesText">
@@ -368,9 +382,8 @@
           />
         </section>
 
-        <section class="feat-sec flip has-sec-bg">
-          <div class="sec-bg-grid" data-sec-bg="3" aria-hidden="true"></div>
-          <div class="wrap feat-in sec-fg">
+        <section class="feat-sec flip">
+          <div class="wrap feat-in">
             <div class="feat-copy">
               <h3 data-i18n="playerTitle">Subtitles and speed</h3>
               <p data-i18n="playerText">
@@ -406,9 +419,8 @@
           />
         </section>
 
-        <section class="feat-sec has-sec-bg">
-          <div class="sec-bg-grid" data-sec-bg="4" aria-hidden="true"></div>
-          <div class="wrap feat-in sec-fg">
+        <section class="feat-sec">
+          <div class="wrap feat-in">
             <div class="feat-copy">
               <h3 data-i18n="resumeTitle">Continue and download</h3>
               <p data-i18n="resumeText">
@@ -417,12 +429,12 @@
               </p>
             </div>
             <div class="feat-visual">
-              <div class="cw-rail-wrap">
-                <button type="button" class="rail-float-btn prev" id="cwPrev" aria-label="Previous history items">
+              <div class="edge-scroll-wrap cw-wrap">
+                <button type="button" class="edge-arrow prev is-sm" id="cwPrev" aria-label="Previous episodes">
                   <iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon>
                 </button>
                 <div class="cw-strip-exact" id="cwStrip"></div>
-                <button type="button" class="rail-float-btn next" id="cwNext" aria-label="Next history items">
+                <button type="button" class="edge-arrow next is-sm" id="cwNext" aria-label="Next episodes">
                   <iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
                 </button>
               </div>
@@ -438,9 +450,8 @@
           />
         </section>
 
-        <section class="feat-sec flip has-sec-bg">
-          <div class="sec-bg-grid" data-sec-bg="5" aria-hidden="true"></div>
-          <div class="wrap feat-in sec-fg">
+        <section class="feat-sec flip">
+          <div class="wrap feat-in">
             <div class="feat-copy">
               <h3 data-i18n="mylistTitle">My List &amp; MAL XML</h3>
               <p data-i18n="mylistText">
@@ -448,16 +459,7 @@
                 anytime.
               </p>
             </div>
-            <div
-              class="feat-visual"
-              style="
-                flex-direction: row;
-                align-items: center;
-                justify-content: space-between;
-                flex-wrap: wrap;
-                gap: 16px;
-              "
-            >
+            <div class="feat-visual feat-mal-row">
               <div style="display: flex; align-items: center; gap: 12px">
                 <div
                   style="

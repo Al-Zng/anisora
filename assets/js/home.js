@@ -31,28 +31,23 @@ window.onLangChange = () => {
   if (LB.isOpen) updateLightboxView();
   updateCarouselArrows();
   updatePosterArrows();
+  window.dispatchEvent(new Event("resize"));
 };
-
-function renderSectionBgs() {
-  const pool = S.anime.length ? S.anime : FALLBACK;
-  const full = [...pool, ...FALLBACK];
-  document.querySelectorAll("[data-sec-bg]").forEach((el) => {
-    const seed = Number(el.dataset.secBg) || 0;
-    const offset = (seed * 3) % Math.max(1, full.length);
-    const rotated = [...full.slice(offset), ...full.slice(0, offset)].slice(0, 16);
-    el.innerHTML = rotated
-      .map((a) => `<img src="${esc(coverOf(a))}" alt="" loading="lazy" />`)
-      .join("");
-  });
-}
 
 function renderHero() {
   const pool = S.anime.length ? S.anime : FALLBACK;
-  const bgPool = [...pool, ...FALLBACK].slice(0, 18);
-  $("heroBgGrid").innerHTML = bgPool
-    .map((a) => `<img src="${esc(coverOf(a))}" alt="" loading="lazy" />`)
-    .join("");
-  renderSectionBgs();
+  const bigBg = $("pageAnimeBg");
+  if (bigBg) {
+    const items = [];
+    const src = pool.length ? pool : FALLBACK;
+    while (items.length < 48) {
+      items.push(...src);
+    }
+    bigBg.innerHTML = items
+      .slice(0, 48)
+      .map((a) => `<img src="${esc(coverOf(a))}" alt="" loading="lazy" />`)
+      .join("");
+  }
 }
 
 function renderGrid() {
@@ -107,10 +102,10 @@ function renderSlices() {
   sub.style.fontSize = `${((14 * S.subSize) / 100).toFixed(1)}px`;
   sub.style.background = `rgba(0,0,0,${(S.subOp / 100).toFixed(2)})`;
   $("cwStrip").innerHTML = imgs
-    .slice(0, 3)
+    .slice(0, 6)
     .map((a, i) => {
-      const ep = [12, 7, 4][i] || 1;
-      const pct = [68, 42, 85][i] || 50;
+      const ep = [12, 7, 4, 19, 3, 9][i] || 1;
+      const pct = [68, 42, 85, 31, 56, 74][i] || 50;
       return `
     <a class="cw no-underline" href="anime.html?id=${a.id}">
       <div class="cw-box">
@@ -250,18 +245,6 @@ function updatePosterArrows() {
   nextBtn.disabled = sl >= maxScroll - 4;
 }
 
-function updateCwArrows() {
-  const track = $("cwStrip");
-  const prevBtn = $("cwPrev");
-  const nextBtn = $("cwNext");
-  if (!track || !prevBtn || !nextBtn) return;
-  const isRtl = document.documentElement.dir === "rtl";
-  const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-  const sl = isRtl ? Math.abs(track.scrollLeft) : track.scrollLeft;
-  prevBtn.disabled = maxScroll <= 4 || sl <= 4;
-  nextBtn.disabled = maxScroll <= 4 || sl >= maxScroll - 4;
-}
-
 function initPosterCarousel() {
   const track = $("posterGrid");
   if (!track) return;
@@ -308,21 +291,6 @@ function initPosterCarousel() {
       dragged = false;
     }
   }, true);
-}
-
-function initCwCarousel() {
-  const track = $("cwStrip");
-  if (!track) return;
-  const step = (dir) => {
-    const isRtl = document.documentElement.dir === "rtl";
-    const dist = Math.max(220, Math.round(track.clientWidth * 0.72));
-    track.scrollBy({ left: dir * dist * (isRtl ? -1 : 1), behavior: "smooth" });
-  };
-  $("cwPrev")?.addEventListener("click", () => step(-1));
-  $("cwNext")?.addEventListener("click", () => step(1));
-  track.addEventListener("scroll", updateCwArrows, { passive: true });
-  window.addEventListener("resize", updateCwArrows);
-  setTimeout(updateCwArrows, 120);
 }
 
 function initCarousel() {
@@ -380,46 +348,6 @@ function initCarousel() {
   );
 
   setTimeout(updateCarouselArrows, 120);
-}
-
-function initRailDrag() {
-  const rails = document.querySelectorAll(".cw-strip-exact, .sc-row, .ep-rail");
-  rails.forEach((rail) => {
-    let isDown = false;
-    let startX = 0;
-    let scrollStart = 0;
-    let dragged = false;
-
-    rail.addEventListener("mousedown", (e) => {
-      if (e.button !== 0) return;
-      isDown = true;
-      dragged = false;
-      startX = e.pageX;
-      scrollStart = rail.scrollLeft;
-      rail.classList.add("dragging");
-    });
-    window.addEventListener("mousemove", (e) => {
-      if (!isDown) return;
-      const dx = e.pageX - startX;
-      if (Math.abs(dx) > 6) dragged = true;
-      if (dragged) {
-        e.preventDefault();
-        rail.scrollLeft = scrollStart - dx;
-      }
-    });
-    window.addEventListener("mouseup", () => {
-      if (!isDown) return;
-      isDown = false;
-      rail.classList.remove("dragging");
-    });
-    rail.addEventListener("click", (e) => {
-      if (dragged) {
-        e.preventDefault();
-        e.stopPropagation();
-        dragged = false;
-      }
-    }, true);
-  });
 }
 
 function titleForItem(item) {
@@ -585,8 +513,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   renderCollage();
   initCarousel();
   initPosterCarousel();
-  initRailDrag();
-  initCwCarousel();
+  initEdgeStrip("cwStrip", "cwPrev", "cwNext");
   initLightbox();
 
   $("copyRepoBtn").addEventListener("click", () =>
@@ -621,5 +548,59 @@ document.addEventListener("DOMContentLoaded", async () => {
   renderSlices();
   renderCollage();
   setTimeout(updatePosterArrows, 120);
-  setTimeout(updateCwArrows, 120);
 });
+
+
+function initEdgeStrip(trackId, prevId, nextId) {
+  const track = $(trackId);
+  const prevBtn = $(prevId);
+  const nextBtn = $(nextId);
+  if (!track) return;
+
+  const update = () => {
+    const isRtl = document.documentElement.dir === "rtl";
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    if (maxScroll <= 4) {
+      if (prevBtn) prevBtn.disabled = true;
+      if (nextBtn) nextBtn.disabled = true;
+      return;
+    }
+    const sl = isRtl ? Math.abs(track.scrollLeft) : track.scrollLeft;
+    if (prevBtn) prevBtn.disabled = sl <= 4;
+    if (nextBtn) nextBtn.disabled = sl >= maxScroll - 4;
+  };
+
+  const step = (dir) => {
+    const isRtl = document.documentElement.dir === "rtl";
+    const dist = Math.max(180, Math.round(track.clientWidth * 0.72));
+    track.scrollBy({ left: dir * dist * (isRtl ? -1 : 1), behavior: "smooth" });
+  };
+
+  prevBtn?.addEventListener("click", () => step(-1));
+  nextBtn?.addEventListener("click", () => step(1));
+  track.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+
+  let isDown = false, startX = 0, scrollStart = 0, dragged = false;
+  track.addEventListener("mousedown", (e) => {
+    if (e.button !== 0) return;
+    isDown = true; dragged = false;
+    startX = e.pageX; scrollStart = track.scrollLeft;
+    track.classList.add("dragging");
+  });
+  window.addEventListener("mousemove", (e) => {
+    if (!isDown) return;
+    const dx = e.pageX - startX;
+    if (Math.abs(dx) > 6) dragged = true;
+    if (dragged) { e.preventDefault(); track.scrollLeft = scrollStart - dx; }
+  });
+  window.addEventListener("mouseup", () => {
+    if (!isDown) return;
+    isDown = false; track.classList.remove("dragging");
+  });
+  track.addEventListener("click", (e) => {
+    if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
+  }, true);
+
+  setTimeout(update, 80);
+}
