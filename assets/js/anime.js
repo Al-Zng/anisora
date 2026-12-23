@@ -847,8 +847,12 @@ function bindDetailEvents(a, eps) {
   });
 }
 
+window.onLangChange = () => {
+  renderLayoutBar();
+  if (_activeAnime) renderDetail(_activeAnime);
+};
+
 document.addEventListener("DOMContentLoaded", async () => {
-  initCommon();
   renderLayoutBar();
 
   $("sheetOv")
@@ -858,15 +862,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (e.key === "Escape") closeSheet();
   });
 
-  $("langBtn")?.addEventListener("click", () => {
-    setTimeout(() => {
-      renderLayoutBar();
-      if (_activeAnime) renderDetail(_activeAnime);
-    }, 0);
-  });
-
   const params = new URLSearchParams(location.search);
   const id = Number(params.get("id")) || FALLBACK[0].id;
-  const anime = await fetchAniListById(id);
+  let anime = FALLBACK.find((x) => x.id === id) || FALLBACK[0];
+  try {
+    const fetched = await fetchAniListById(id);
+    if (fetched) anime = fetched;
+  } catch {}
   renderDetail(anime);
 });

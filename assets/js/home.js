@@ -33,12 +33,26 @@ window.onLangChange = () => {
   updatePosterArrows();
 };
 
+function renderSectionBgs() {
+  const pool = S.anime.length ? S.anime : FALLBACK;
+  const full = [...pool, ...FALLBACK];
+  document.querySelectorAll("[data-sec-bg]").forEach((el) => {
+    const seed = Number(el.dataset.secBg) || 0;
+    const offset = (seed * 3) % Math.max(1, full.length);
+    const rotated = [...full.slice(offset), ...full.slice(0, offset)].slice(0, 16);
+    el.innerHTML = rotated
+      .map((a) => `<img src="${esc(coverOf(a))}" alt="" loading="lazy" />`)
+      .join("");
+  });
+}
+
 function renderHero() {
   const pool = S.anime.length ? S.anime : FALLBACK;
   const bgPool = [...pool, ...FALLBACK].slice(0, 18);
   $("heroBgGrid").innerHTML = bgPool
     .map((a) => `<img src="${esc(coverOf(a))}" alt="" loading="lazy" />`)
     .join("");
+  renderSectionBgs();
 }
 
 function renderGrid() {
