@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AniSora — v1.0.0</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="nav" id="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="index.html">
+          <img src="assets/img/anisora-logo.png" alt="AniSora" />
+          <span class="font-logo">AniSora</span>
+        </a>
+        <div class="nav-r">
+          <a class="nav-link" href="index.html#explore" data-i18n="navBrowse">Browse</a>
+          <a class="nav-link" href="index.html#inside" data-i18n="navInside">Inside</a>
+          <button type="button" class="lang-btn" id="langBtn">AR</button>
+          <a class="btn-sm" href="download.html" data-i18n="navGet">Get v1.0.0</a>
+        </div>
+      </div>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="hero-bg-grid" id="heroBgGrid" aria-hidden="true"></div>
+        <div class="hero-fade"></div>
+
+        <div class="wrap hero-content">
+          <div class="hero-main">
+            <h1 class="font-display" id="heroTitleEl">Watch anime on Android.</h1>
+            <p data-i18n="heroLead">
+              Watch and track anime on Android using AniList and your own Aniyomi extensions.
+            </p>
+            <div class="hero-cta">
+              <a class="btn-primary" href="download.html">
+                <iconify-icon
+                  class="icon-19"
+                  icon="solar:download-minimalistic-linear"
+                ></iconify-icon>
+                <span data-i18n="heroCta">Download APK</span>
+              </a>
+              <a href="#explore" class="btn-glass">
+                <iconify-icon class="icon-15" icon="solar:play-bold"></iconify-icon>
+                <span data-i18n="heroTry">Browse catalog</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-phone-wrap">
+            <img
+              class="hero-shot"
+              src="assets/img/screens/hero.webp"
+              width="1100"
+              height="1067"
+              alt="AniSora home and seasonal screens"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="explore" id="explore">
+        <div class="wrap">
+          <div class="explore-bar">
+            <div class="filter-row" id="filterRow">
+              <button type="button" class="chip on" data-f="ALL" data-i18n="fAll">All</button>
+              <button type="button" class="chip" data-f="Action">Action</button>
+              <button type="button" class="chip" data-f="Adventure">Adventure</button>
+              <button type="button" class="chip" data-f="Drama">Drama</button>
+              <button type="button" class="chip" data-f="Fantasy">Fantasy</button>
+              <button type="button" class="chip" data-f="MOVIE">Movies</button>
+            </div>
+          </div>
+          <div class="poster-grid" id="posterGrid"></div>
+        </div>
+      </section>
+      <section class="wrap shots">
+        <figure>
+          <img
+            src="assets/img/screens/welcome.webp"
+            width="560"
+            height="981"
+            loading="lazy"
+            alt="Welcome to AniSora."
+          />
+          <figcaption>
+            <h3 data-i18n="shot_welcome">Welcome to AniSora.</h3>
+            <p data-i18n="shot_welcome_text">
+              Browse info from AniList and stream directly from your own extension sources.
+            </p>
+          </figcaption>
+        </figure>
+        <figure>
+          <img
+            src="assets/img/screens/repo.webp"
+            width="560"
+            height="981"
+            loading="lazy"
+            alt="Add any extension repo."
+          />
+          <figcaption>
+            <h3 data-i18n="shot_repo">Add any extension repo.</h3>
+            <p data-i18n="shot_repo_text">
+              Open Profile → Sources & Extensions, paste an Aniyomi repo URL, and install the
+              sources you want.
+            </p>
+          </figcaption>
+        </figure>
+        <figure>
+          <img
+            src="assets/img/screens/switch.webp"
+            width="560"
+            height="981"
+            loading="lazy"
+            alt="Switch sources in one tap."
+          />
+          <figcaption>
+            <h3 data-i18n="shot_switch">Switch sources in one tap.</h3>
+            <p data-i18n="shot_switch_text">
+              Tap the floating source pill above the bottom bar to switch between installed sources
+              and AniList anytime.
+            </p>
+          </figcaption>
+        </figure>
+        <figure>
+          <img
+            src="assets/img/screens/mylist.webp"
+            width="560"
+            height="981"
+            loading="lazy"
+            alt="My List"
+          />
+          <figcaption><h3 data-i18n="shot_mylist">My List</h3></figcaption>
+        </figure>
+        <figure>
+          <img
+            src="assets/img/screens/profile.webp"
+            width="560"
+            height="981"
+            loading="lazy"
+            alt="Profile and settings"
+          />
+          <figcaption><h3 data-i18n="shot_profile">Profile and settings</h3></figcaption>
+        </figure>
+        <figure>
+          <img
+            src="assets/img/screens/extensions.webp"
+            width="560"
+            height="981"
+            loading="lazy"
+            alt="Extensions"
+          />
+          <figcaption><h3 data-i18n="shot_extensions">Extensions</h3></figcaption>
+        </figure>
+      <figure><img src="assets/img/screens/details.webp" width="560" height="981" loading="lazy" alt="Anime page" /><figcaption><h3 data-i18n="shot_details">Anime page</h3></figcaption></figure>
+<figure><img src="assets/img/screens/history.webp" width="560" height="981" loading="lazy" alt="Continue watching" /><figcaption><h3 data-i18n="shot_history">Continue watching</h3></figcaption></figure>
+</section>
+
+      <div class="feat-list" id="inside">
+        <section class="feat-sec">
+          <div class="wrap feat-in">
+            <div class="feat-copy">
+              <h3 data-i18n="sourcesTitle">Choose your sources</h3>
+              <p data-i18n="sourcesText">
+                Add an Aniyomi repository, then pick English or Arabic sources, or just browse
+                AniList.
+              </p>
+              <button type="button" class="sha-btn mono" id="copyRepoBtn" style="margin-top: 16px">
+                <iconify-icon icon="solar:copy-linear"></iconify-icon>
+                <span>yuzono/anime-repo/index.min.json</span>
+              </button>
+            </div>
+            <div class="feat-visual">
+              <div class="src-sheet">
+                <div class="src-sheet-head">
+                  <span data-i18n="sheetTitle">Switch Source</span>
+                  <span class="src-sheet-manage" data-i18n="sheetManage">Manage</span>
+                </div>
+                <div id="srcPills"></div>
+              </div>
+            </div>
+          </div>
+        <img class="half-shot" src="assets/img/features/sources.webp" width="560" height="611" loading="lazy" alt="Extensions screen" />
+</section>
+
+        <section class="feat-sec flip">
+          <div class="wrap feat-in">
+            <div class="feat-copy">
+              <h3 data-i18n="playerTitle">Subtitles and speed</h3>
+              <p data-i18n="playerText">
+                In the player you can change subtitle size and background, and set speed from 0.75x
+                to 2.0x.
+              </p>
+            </div>
+            <div class="feat-visual">
+              <div class="sub-bar">
+                <span class="sub-sample" id="subSample" data-i18n="subSample"
+                  >Episode 1 — Subtitle preview.</span
+                >
+                <div class="sub-controls">
+                  <label class="range-g"
+                    ><span data-i18n="sSize">Size</span
+                    ><input type="range" id="subSize" min="80" max="150" value="105"
+                  /></label>
+                  <label class="range-g"
+                    ><span data-i18n="sOp">Opacity</span
+                    ><input type="range" id="subOp" min="0" max="90" value="65"
+                  /></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        <img class="half-shot wide-shot" src="assets/img/features/player.webp" width="1000" height="469" loading="lazy" alt="Video player" />
+</section>
+
+        <section class="feat-sec">
+          <div class="wrap feat-in">
+            <div class="feat-copy">
+              <h3 data-i18n="resumeTitle">Continue and download</h3>
+              <p data-i18n="resumeText">
+                The app remembers your episode. Downloads are grouped by anime; long-press to select
+                several.
+              </p>
+            </div>
+            <div class="feat-visual">
+              <div class="cw-strip-exact" id="cwStrip"></div>
+            </div>
+          </div>
+        <img class="half-shot" src="assets/img/features/continue.webp" width="560" height="640" loading="lazy" alt="Continue watching" />
+</section>
+
+        <section class="feat-sec flip">
+          <div class="wrap feat-in">
+            <div class="feat-copy">
+              <h3 data-i18n="mylistTitle">My List &amp; MAL XML</h3>
+              <p data-i18n="mylistText">
+                Keep Watching, Completed, On Hold, and Plan to Watch synced locally or export XML
+                anytime.
+              </p>
+            </div>
+            <div
+              class="feat-visual"
+              style="
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 16px;
+              "
+            >
+              <div style="display: flex; align-items: center; gap: 12px">
+                <div
+                  style="
+                    width: 44px;
+                    height: 44px;
+                    border-radius: 11px;
+                    background: #2e51a2;
+                    display: grid;
+                    place-items: center;
+                    flex-shrink: 0;
+                  "
+                >
+                  <iconify-icon
+                    icon="simple-icons:myanimelist"
+                    style="font-size: 26px; color: #fff"
+                  ></iconify-icon>
+                </div>
+                <div>
+                  <div style="font-size: 15px; font-weight: 700; color: #fff">MyAnimeList</div>
+                  <div style="font-size: 12.5px; color: var(--muted)">XML import &amp; export</div>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn-glass"
+                id="exportMalBtn"
+                style="height: 40px; padding: 0 16px; font-size: 13px"
+              >
+                <iconify-icon class="icon-16" icon="solar:export-linear"></iconify-icon>
+                <span>Export XML</span>
+              </button>
+            </div>
+          </div>
+        <img class="half-shot" src="assets/img/features/mylist.webp" width="560" height="611" loading="lazy" alt="My List screen" />
+</section>
+      </div>
+
+      <section class="collage-cta" id="download">
+        <div class="collage-strips" id="collageStrips"></div>
+        <div class="collage-fade"></div>
+        <div class="wrap">
+          <div class="collage-in">
+            <div
+              class="font-logo"
+              style="font-size: 15px; color: var(--accent); margin-bottom: 6px"
+            >
+              AniSora v1.0.0
+            </div>
+            <h2 class="font-display" data-i18n="dlHead">Download v1.0.0</h2>
+            <div class="abi-tabs" id="abiTabs"></div>
+            <div class="dl-row-act">
+              <a class="btn-primary" id="mainDlBtn" href="download.html?abi=arm64-v8a">
+                <iconify-icon
+                  class="icon-18"
+                  icon="solar:download-minimalistic-linear"
+                ></iconify-icon>
+                <span id="mainDlTxt">Download arm64-v8a</span>
+              </a>
+              <a
+                class="sha-btn mono"
+                href="https://github.com/Al-Zng/anisora/releases"
+                target="_blank"
+                rel="noopener"
+              >
+                <iconify-icon icon="simple-icons:github"></iconify-icon>
+                <span>Release notes</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot-in" style="justify-content: space-between; flex-wrap: wrap; gap: 14px">
+        <a
+          href="index.html"
+          style="display: flex; align-items: center; gap: 9px; text-decoration: none"
+        >
+          <img
+            src="assets/img/anisora-logo.png"
+            alt="AniSora"
+            style="width: 18px; height: 18px; object-fit: contain"
+          />
+          <span class="font-logo" style="color: #fff; font-size: 14.5px; font-weight: 700"
+            >AniSora</span
+          >
+          <span class="mono" style="color: var(--subtle)">v1.0.0</span>
+          <span style="color: var(--subtle); font-size: 12px">· © 2026 AlZnjy</span>
+        </a>
+        <nav class="foot-links" aria-label="Legal">
+          <a class="foot-link" href="terms.html" data-i18n="lTerms">Terms</a>
+          <a class="foot-link" href="privacy.html" data-i18n="lPrivacy">Privacy</a>
+          <a class="foot-link" href="disclaimer.html" data-i18n="lDisclaimer">Disclaimer</a>
+          <a class="foot-link" href="dmca.html" data-i18n="lDmca">DMCA</a>
+          <a class="foot-link" href="licenses.html" data-i18n="lLicenses">Open Source</a>
+        </nav>
+        <div class="foot-social">
+          <a
+            href="https://github.com/Al-Zng/anisora"
+            target="_blank"
+            rel="noopener"
+            aria-label="GitHub"
+          >
+            <iconify-icon class="icon-16" icon="simple-icons:github"></iconify-icon>
+            <span>GitHub</span>
+          </a>
+          <a href="https://t.me/anisora_app" target="_blank" rel="noopener" aria-label="Telegram">
+            <iconify-icon class="icon-16" icon="simple-icons:telegram"></iconify-icon>
+            <span>Telegram</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+    <div class="toast" id="toast"></div>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/home.js"></script>
+  </body>
+</html>

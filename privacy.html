@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy — AniSora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="nav solid" id="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="index.html">
+          <img src="assets/img/anisora-logo.png" alt="AniSora" />
+          <span class="font-logo">AniSora</span>
+        </a>
+        <div class="nav-r">
+          <a class="nav-link" href="index.html#explore" data-i18n="navBrowse">Browse</a>
+          <a class="nav-link" href="index.html#inside" data-i18n="navInside">Inside</a>
+          <button type="button" class="lang-btn" id="langBtn">AR</button>
+          <a class="btn-sm" href="download.html" data-i18n="navGet">Get v1.0.0</a>
+        </div>
+      </div>
+    </header>
+    <main class="page-shell">
+      <div class="wrap doc-wrap">
+        <a href="index.html" class="back-link">
+          <iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon>
+          <span data-i18n="backHome">Back to Home</span>
+        </a>
+        <nav class="doc-nav">
+          <a href="terms.html" class="" data-i18n="lTerms">Terms</a>
+          <a href="privacy.html" class="on" data-i18n="lPrivacy">Privacy</a>
+          <a href="disclaimer.html" class="" data-i18n="lDisclaimer">Disclaimer</a>
+          <a href="dmca.html" class="" data-i18n="lDmca">DMCA</a>
+          <a href="licenses.html" class="" data-i18n="lLicenses">Open Source</a>
+        </nav>
+        <div id="docMount"></div>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap foot-in" style="justify-content: space-between; flex-wrap: wrap; gap: 14px">
+        <a
+          href="index.html"
+          style="display: flex; align-items: center; gap: 9px; text-decoration: none"
+        >
+          <img
+            src="assets/img/anisora-logo.png"
+            alt="AniSora"
+            style="width: 18px; height: 18px; object-fit: contain"
+          />
+          <span class="font-logo" style="color: #fff; font-size: 14.5px; font-weight: 700"
+            >AniSora</span
+          >
+          <span class="mono" style="color: var(--subtle)">v1.0.0</span>
+          <span style="color: var(--subtle); font-size: 12px">· © 2026 AlZnjy</span>
+        </a>
+        <nav class="foot-links" aria-label="Legal">
+          <a class="foot-link" href="terms.html" data-i18n="lTerms">Terms</a>
+          <a class="foot-link" href="privacy.html" data-i18n="lPrivacy">Privacy</a>
+          <a class="foot-link" href="disclaimer.html" data-i18n="lDisclaimer">Disclaimer</a>
+          <a class="foot-link" href="dmca.html" data-i18n="lDmca">DMCA</a>
+          <a class="foot-link" href="licenses.html" data-i18n="lLicenses">Open Source</a>
+        </nav>
+        <div class="foot-social">
+          <a
+            href="https://github.com/Al-Zng/anisora"
+            target="_blank"
+            rel="noopener"
+            aria-label="GitHub"
+          >
+            <iconify-icon class="icon-16" icon="simple-icons:github"></iconify-icon>
+            <span>GitHub</span>
+          </a>
+          <a href="https://t.me/anisora_app" target="_blank" rel="noopener" aria-label="Telegram">
+            <iconify-icon class="icon-16" icon="simple-icons:telegram"></iconify-icon>
+            <span>Telegram</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+    <div class="toast" id="toast"></div>
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/privacy.js"></script>
+  </body>
+</html>
