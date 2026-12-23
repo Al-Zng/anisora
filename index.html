@@ -79,16 +79,16 @@
               <button type="button" class="chip" data-f="Fantasy">Fantasy</button>
               <button type="button" class="chip" data-f="MOVIE">Movies</button>
             </div>
-            <div class="shots-controls">
-              <button type="button" class="shot-arrow" id="posterPrev" aria-label="Previous anime">
-                <iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon>
-              </button>
-              <button type="button" class="shot-arrow" id="posterNext" aria-label="Next anime">
-                <iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
-              </button>
-            </div>
           </div>
-          <div class="poster-grid" id="posterGrid"></div>
+          <div class="rail-carousel-wrap">
+            <button type="button" class="rail-float-btn prev" id="posterPrev" aria-label="Previous anime">
+              <iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon>
+            </button>
+            <div class="poster-grid" id="posterGrid"></div>
+            <button type="button" class="rail-float-btn next" id="posterNext" aria-label="Next anime">
+              <iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -99,24 +99,6 @@
           <div>
             <h2 class="font-display" data-i18n="shotsTitle">App Screens</h2>
             <p class="shots-hint" data-i18n="shotsHint">Tap any screen to open gallery</p>
-          </div>
-          <div class="shots-controls">
-            <button
-              type="button"
-              class="shot-arrow"
-              id="shotsPrev"
-              aria-label="Previous screenshots"
-            >
-              <iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon>
-            </button>
-            <button
-              type="button"
-              class="shot-arrow"
-              id="shotsNext"
-              aria-label="Next screenshots"
-            >
-              <iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
-            </button>
           </div>
         </div>
 
@@ -435,7 +417,15 @@
               </p>
             </div>
             <div class="feat-visual">
-              <div class="cw-strip-exact" id="cwStrip"></div>
+              <div class="cw-rail-wrap">
+                <button type="button" class="rail-float-btn prev" id="cwPrev" aria-label="Previous history items">
+                  <iconify-icon icon="solar:alt-arrow-left-linear"></iconify-icon>
+                </button>
+                <div class="cw-strip-exact" id="cwStrip"></div>
+                <button type="button" class="rail-float-btn next" id="cwNext" aria-label="Next history items">
+                  <iconify-icon icon="solar:alt-arrow-right-linear"></iconify-icon>
+                </button>
+              </div>
             </div>
           </div>
           <img

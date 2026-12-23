@@ -3891,3 +3891,82 @@ body.menu-lock {
     padding: 7px;
   }
 }
+
+
+/* v17: arrows belong inside each rail, while feature screenshots stay transparent */
+.rail-carousel-wrap,
+.cw-rail-wrap {
+  position: relative;
+  min-width: 0;
+}
+.rail-float-btn {
+  position: absolute;
+  top: 43%;
+  transform: translateY(-50%);
+  z-index: 8;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(18, 19, 22, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+  transition: background 0.16s, border-color 0.16s, opacity 0.16s, transform 0.14s;
+}
+.rail-float-btn.prev {
+  inset-inline-start: -16px;
+}
+.rail-float-btn.next {
+  inset-inline-end: -16px;
+}
+.rail-float-btn:hover:not(:disabled) {
+  background: var(--brand);
+  border-color: rgba(165, 163, 230, 0.58);
+}
+.rail-float-btn:active:not(:disabled) {
+  transform: translateY(-50%) scale(0.94);
+}
+.rail-float-btn:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+html[dir="rtl"] .rail-float-btn iconify-icon {
+  transform: scaleX(-1);
+}
+.rail-carousel-wrap .poster-grid,
+.cw-rail-wrap .cw-strip-exact {
+  padding-inline: 24px;
+}
+
+/* The feature images must remain transparent; only the screenshots rail gets a surface. */
+.feat-list .half-shot,
+.feat-list .half-shot.wide-shot {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+
+@media (max-width: 560px) {
+  .rail-float-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+  }
+  .rail-float-btn.prev {
+    inset-inline-start: -8px;
+  }
+  .rail-float-btn.next {
+    inset-inline-end: -8px;
+  }
+  .rail-carousel-wrap .poster-grid,
+  .cw-rail-wrap .cw-strip-exact {
+    padding-inline: 18px;
+  }
+}

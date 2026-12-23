@@ -250,6 +250,18 @@ function updatePosterArrows() {
   nextBtn.disabled = sl >= maxScroll - 4;
 }
 
+function updateCwArrows() {
+  const track = $("cwStrip");
+  const prevBtn = $("cwPrev");
+  const nextBtn = $("cwNext");
+  if (!track || !prevBtn || !nextBtn) return;
+  const isRtl = document.documentElement.dir === "rtl";
+  const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+  const sl = isRtl ? Math.abs(track.scrollLeft) : track.scrollLeft;
+  prevBtn.disabled = maxScroll <= 4 || sl <= 4;
+  nextBtn.disabled = maxScroll <= 4 || sl >= maxScroll - 4;
+}
+
 function initPosterCarousel() {
   const track = $("posterGrid");
   if (!track) return;
@@ -296,6 +308,21 @@ function initPosterCarousel() {
       dragged = false;
     }
   }, true);
+}
+
+function initCwCarousel() {
+  const track = $("cwStrip");
+  if (!track) return;
+  const step = (dir) => {
+    const isRtl = document.documentElement.dir === "rtl";
+    const dist = Math.max(220, Math.round(track.clientWidth * 0.72));
+    track.scrollBy({ left: dir * dist * (isRtl ? -1 : 1), behavior: "smooth" });
+  };
+  $("cwPrev")?.addEventListener("click", () => step(-1));
+  $("cwNext")?.addEventListener("click", () => step(1));
+  track.addEventListener("scroll", updateCwArrows, { passive: true });
+  window.addEventListener("resize", updateCwArrows);
+  setTimeout(updateCwArrows, 120);
 }
 
 function initCarousel() {
@@ -559,6 +586,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   initCarousel();
   initPosterCarousel();
   initRailDrag();
+  initCwCarousel();
   initLightbox();
 
   $("copyRepoBtn").addEventListener("click", () =>
@@ -593,4 +621,5 @@ document.addEventListener("DOMContentLoaded", async () => {
   renderSlices();
   renderCollage();
   setTimeout(updatePosterArrows, 120);
+  setTimeout(updateCwArrows, 120);
 });
